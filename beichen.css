@@ -166,3 +166,9 @@ dialog::backdrop{background:#030712b8;backdrop-filter:blur(7px)}body:has(dialog[
 
 @media (min-width:821px) and (max-width:900px){.metric .mini{width:21%;bottom:13%}.metric:nth-child(3) .mini{width:17%}.metric p b{font-size:10px}.rank .track{min-width:20px}}
 @media(max-width:660px){.chart-caption{position:relative;z-index:1}#scale{padding:7px 0}}
+
+/* Keep the newest month within reach, including on small screens. */
+#monthList{grid-template-rows:none;grid-auto-rows:minmax(42px,1fr);max-height:360px;overflow-y:auto;scrollbar-width:thin}
+#histogram{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+#histogram button{min-width:40px;white-space:nowrap}
+#monthList button>span:first-child{white-space:nowrap;flex-shrink:0}

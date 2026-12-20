@@ -10,9 +10,9 @@
   <meta name="description" content="北辰 1.0 历史回测。交互查看 178 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
   <link rel="icon" href="./north.svg" type="image/svg+xml">
   <link rel="preload" href="./aurora.webp" as="image">
-  <link rel="stylesheet" href="./beichen.css?v=north-star">
+  <link rel="stylesheet" href="./beichen.css?v=7ef346777087">
   <script defer src="./performance.js?v=73e946028005"></script>
-  <script defer src="./beichen.js?v=41c4a98cebff"></script>
+  <script defer src="./beichen.js?v=bc1458dfdcfa"></script>
 </head>
 <body>
   <header id="bar"><div class="wrap header-inner">
@@ -69,7 +69,7 @@
     </section>
     <div class="wrap">
       <section id="calendar" class="section">
-        <div class="section-title"><h2><i data-i="calendar"></i>收益日历</h2><span>模拟截至 2026.12.19 · UTC</span></div>
+        <div class="section-title"><h2><i data-i="calendar"></i>收益日历</h2><span>模拟截至 2026.12.19 UTC</span></div>
         <div class="grid">
           <article class="card cal">
             <div class="panel-top"><div class="month-nav"><button id="prev" class="icon" aria-label="上一个月"><i data-i="left"></i></button><h3 id="monthName"></h3><button id="next" class="icon" aria-label="下一个月"><i data-i="right"></i></button></div>
@@ -113,10 +113,10 @@
     <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
     <div class="note">
       <h3>北辰 1.0</h3><p>页面上的北极星象征方向。组合以同一套模型目标为参照，跟踪七个品种的仓位变化。</p>
-      <h3>模拟范围</h3><p>2026 年 6 月 25 日至 12 月 19 日，按 UTC 自然日统计。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
-      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 79,569.72 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 11 月 10 日盘中高点 86,597.31 U 到 12 月 16 日盘中低点 26,297.53 U，跌幅 69.63%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
+      <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 19 日，按 UTC 自然日统计。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
+      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 79,569.72 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 10 日盘中高点 86,597.31 U 到 2026 年 12 月 16 日盘中低点 26,297.53 U，跌幅 69.63%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
       <h3>交易与成本</h3><p>从空仓到持有计一次开仓，全部平仓才结束这个回合。回测计入手续费、模拟滑点及历史资金费。期末持仓按标记价估值，仅在最后一个模拟日预扣预计退出费用。更新至新的截止日时，上一期末的这笔预扣随之移除，仓位和权益连续计算。所有数据分别四舍五入。</p>
-      <h3>样本局限</h3><p>7 月 15 日至 8 月 31 日为模型训练期，截至 12 月 14 日的其他日期也已用于研究。12 月 15 日至 19 日沿用同一模型和初始本金接续模拟，未引入实盘账户收益。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
+      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，截至 12 月 14 日的其他日期也已用于研究。自 2026 年 12 月 15 日起沿用同一模型和初始本金接续模拟，未引入实盘账户收益。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
     </div>
   </dialog>
   <dialog id="download" aria-labelledby="downloadTitle"><div class="panel-top"><h2 id="downloadTitle">导出回测数据</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>

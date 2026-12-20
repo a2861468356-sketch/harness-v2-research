@@ -26,7 +26,7 @@ const paint=n=>n>0?'pos':n<0?'neg':'';
 const colored=(n,suffix='')=>'<span class="'+paint(n)+'">'+sign(n)+suffix+'</span>';
 const win=s=>s.win/s.closed*100;
 const draw=days.at(-1)[5],end=days.at(-1)[1];
-const pct=(n,total)=>100*n/total+'%';
+const pct=(n,total)=>(total?100*n/total:0)+'%';
 function one(sel,key,v){$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(v))))}
 function buttons(sel,key,fn){
   $(sel).addEventListener('click',e=>{
@@ -176,10 +176,22 @@ $('#expand').onclick=()=>{
 big.onclose=()=>{$('.overview-grid').prepend(chart);sizeIcon('expand','放大图表');$('#expand').focus({preventScroll:true});drawChart()};
 drawChart();
 
-// Calendar days use UTC, including the two partial months.
-const latestDay=Number(days.at(-1)[0].slice(-2)),latestMonth=months.at(-1).month;
+// One ID per consecutive UTC month, including intervals spanning multiple years.
+const periods=Array.from(new Set(days.map(d=>d[0].slice(0,7))));
+const baseMonth=months[0].month;
+months.forEach((m,i)=>{
+  m.ym=periods[i]; m.id=i+baseMonth; m.year=Number(m.ym.slice(0,4));
+  m.caption=months.length<=7?m.month+' 月':m.ym.slice(2).replace('-','/');
+});
+function revealMonth(selector,vertical){
+  const box=$(selector),item=box.querySelector('[aria-pressed=true]');
+  const frame=box.getBoundingClientRect(),r=item.getBoundingClientRect();
+  if(vertical)box.scrollTop+=Math.min(0,r.top-frame.top)+Math.max(0,r.bottom-frame.bottom);
+  else box.scrollLeft+=Math.min(0,r.left-frame.left)+Math.max(0,r.right-frame.right);
+}
+const latestDay=Number(days.at(-1)[0].slice(-2)),latestMonth=months.at(-1).id;
 let month=latestMonth,day=latestDay,unit='percent';
-const daysOf=m=>days.filter(d=>+d[0].slice(5,7)===m);
+const daysOf=m=>days.filter(d=>d[0].slice(0,7)===months[m-baseMonth].ym);
 const dayNumber=d=>Number(d[0].slice(-2));
 function selectDay(d){
   day=dayNumber(d);
@@ -187,10 +199,10 @@ function selectDay(d){
   $('#dayDetail').innerHTML='<b>'+d[0]+'</b><span>日收益 '+colored(d[3],'%')+'</span><span>日盈亏 '+colored(d[2],' U')+'</span><span>日末 <b>'+fmt(d[1])+' U</b></span>'
 }
 function calendar(){
-  const m=months[month-6],ds=daysOf(month),first=new Date(Date.UTC(2026,month-1,1)),shift=(first.getUTCDay()+6)%7;
-  const length=new Date(Date.UTC(2026,month,0)).getUTCDate();
-  $('#monthName').textContent='2026 年 '+month+' 月';
-  $('#prev').disabled=month===6;$('#next').disabled=month===12;
+  const m=months[month-baseMonth],ds=daysOf(month),first=new Date(Date.UTC(m.year,m.month-1,1)),shift=(first.getUTCDay()+6)%7;
+  const length=new Date(Date.UTC(m.year,m.month,0)).getUTCDate();
+  $('#monthName').textContent=m.year+' 年 '+m.month+' 月';
+  $('#prev').disabled=month===baseMonth;$('#next').disabled=month===latestMonth;
   const col=unit==='percent'?3:2;
   const scale=col===3?15:Math.max(...ds.map(d=>Math.abs(d[2])));
   const grid=$('#days');grid.replaceChildren();
@@ -205,16 +217,16 @@ function calendar(){
     const short=percent?sign(value,Math.abs(value)<.05?2:1)+'%':Math.abs(value)>=1000?sign(value/1000,1)+'k':sign(value,Math.abs(value)<1?2:0);
     b.setAttribute('aria-label',d[0]+' '+text);
     b.style.setProperty('--tint',value>0?'#64f0d2':value<0?'#ff8fa5':'#abb9e2');
-    b.style.setProperty('--intensity',6+Math.min(1,Math.sqrt(Math.abs(value)/scale))*19+'%');
+    b.style.setProperty('--intensity',6+Math.min(1,Math.sqrt(Math.abs(value)/(scale||1)))*19+'%');
     b.innerHTML=n+'<b><span class="long">'+(percent?sign(value)+'%':sign(value))+'</span><span class="short">'+short+'</span></b>';
     b.onclick=()=>selectDay(d);grid.append(b)
   }
   selectDay(ds.find(x=>dayNumber(x)===day)||ds[0]);
-  one('#monthList','month',month);
-  $('#monthDetail').innerHTML='<div><span>'+month+' 月净盈亏</span><strong>'+colored(m.net,' U')+'</strong></div><p>'+dayNumber(ds[0])+' 日至 '+dayNumber(ds.at(-1))+' 日 · '+ds.length+' 天'+(ds.length<length?' · 非完整月':'')+' · '+ds.filter(d=>d[2]>0).length+' 天盈利</p>';
+  one('#monthList','month',month);revealMonth('#monthList',true);
+  $('#monthDetail').innerHTML='<div><span>'+m.month+' 月净盈亏</span><strong>'+colored(m.net,' U')+'</strong></div><p>'+dayNumber(ds[0])+' 日至 '+dayNumber(ds.at(-1))+' 日 · '+ds.length+' 天'+(ds.length<length?' · 非完整月':'')+' · '+ds.filter(d=>d[2]>0).length+' 天盈利</p>';
 }
-function setMonth(n){month=Math.min(12,Math.max(6,n));day=month===latestMonth?latestDay:1;calendar()}
-$('#monthList').innerHTML=months.map(m=>'<button data-month="'+m.month+'"><span>'+m.month+' 月</span>'+rail(m.ret,Math.max(...months.map(m=>Math.abs(m.ret))))+'<strong class="'+paint(m.ret)+'">'+sign(m.ret)+'%</strong></button>').join('');
+function setMonth(n){month=Math.min(latestMonth,Math.max(baseMonth,n));day=month===latestMonth?latestDay:1;calendar()}
+$('#monthList').innerHTML=months.map(m=>'<button data-month="'+m.id+'"><span>'+m.caption+'</span>'+rail(m.ret,Math.max(...months.map(m=>Math.abs(m.ret))))+'<strong class="'+paint(m.ret)+'">'+sign(m.ret)+'%</strong></button>').join('');
 bars();
 $('#prev').onclick=()=>setMonth(month-1);$('#next').onclick=()=>setMonth(month+1);
 buttons('#dayMode','unit',v=>{unit=v;calendar()});buttons('#monthList','month',v=>setMonth(+v));
@@ -249,9 +261,9 @@ assets();
 
 let direction=true,tradeMonth=latestMonth;
 function tradeDetail(){
-  const m=months[tradeMonth-6];
-  one('#histogram','month',tradeMonth);
-  $('#countDetail').innerHTML=(direction?[tradeMonth+' 月开仓 '+m.opened+' 笔','多单 '+m.longs+' 笔','空单 '+m.shorts+' 笔','多单占比 '+fmt(m.longs/m.opened*100)+'%']:[tradeMonth+' 月开仓且已平 '+m.closed+' 笔','盈利 '+m.win+' 笔','亏损 '+m.loss+' 笔','胜率 '+fmt(win(m))+'%']).map(x=>'<span>'+x+'</span>').join('')
+  const m=months[tradeMonth-baseMonth];
+  one('#histogram','month',tradeMonth);revealMonth('#histogram',false);
+  $('#countDetail').innerHTML=(direction?[m.caption+'开仓 '+m.opened+' 笔','多单 '+m.longs+' 笔','空单 '+m.shorts+' 笔','多单占比 '+(m.opened?fmt(m.longs/m.opened*100)+'%':'—')]:[m.caption+'开仓且已平 '+m.closed+' 笔','盈利 '+m.win+' 笔','亏损 '+m.loss+' 笔','胜率 '+(m.closed?fmt(win(m))+'%':'—')]).map(x=>'<span>'+x+'</span>').join('')
 }
 function tradeBars(){
   const [a,b]=direction?['longs','shorts']:['win','loss'],names=direction?['多单','空单']:['盈利','亏损'];
@@ -261,9 +273,9 @@ function tradeBars(){
   $$('#distTitle b').forEach((el,j)=>el.style.background=colors[j]);
   const hist=$('#histogram');hist.replaceChildren();
   months.forEach(m=>{
-    const button=document.createElement('button');button.dataset.month=m.month;
-    button.setAttribute('aria-label',m.month+' 月 '+names[0]+m[a]+' 笔 '+names[1]+m[b]+' 笔');
-    button.innerHTML='<b>'+(m[a]+m[b])+'</b><span class="pair"><span></span><span></span></span>'+m.month+' 月';
+    const button=document.createElement('button');button.dataset.month=m.id;
+    button.setAttribute('aria-label',m.ym+' '+names[0]+m[a]+' 笔 '+names[1]+m[b]+' 笔');
+    button.innerHTML='<b>'+(m[a]+m[b])+'</b><span class="pair"><span></span><span></span></span>'+m.caption;
     const group=button.querySelector('.pair'),high=Math.max(m[a],m[b]);
     group.style.height=pct(.7*high,max);
     [a,b].forEach((k,j)=>{
@@ -302,7 +314,7 @@ function exportTable(file){
   const counts=v=>[v.opened,v.longs,v.shorts,v.closed,v.win,v.loss,v.fills];
   const [name,header,rows]={
     days:['每日权益',['日期 UTC','日末权益 U','单日盈亏 U','单日收益率 %','日末回撤 %','截至当日分钟最大回撤 %'],days],
-    months:['月度收益',['月份 UTC','净盈亏 U','收益率 %',...summaryCols.map(s=>'按开仓月统计 '+s)],months.map(v=>['2026-'+String(v.month).padStart(2,'0'),v.net,v.ret,...counts(v)])],
+    months:['月度收益',['月份 UTC','净盈亏 U','收益率 %',...summaryCols.map(s=>'按开仓月统计 '+s)],months.map(v=>[v.ym,v.net,v.ret,...counts(v)])],
     symbols:['品种贡献',['品种','净贡献 U','手续费 U',...summaryCols],symbols.map(v=>[v.symbol,v.net,v.fee,...counts(v)])]
   }[file];
   const url=URL.createObjectURL(new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
