@@ -58,7 +58,7 @@ function rail(n,limit){
 }
 function bars(){ $$('[data-weight]').forEach(b=>b.style.width=b.dataset.weight) }
 function spark(values,k,color){
-  let p=values.filter((v,j)=>j%3===0||j===values.length-1);
+  let p=values;
   const a=Math.min(...p),b=Math.max(...p),zero=k===2?0:50;
   let d=p.map((v,i)=>(i?'L':'M')+(100*i/(p.length-1)).toFixed(2)+','+(4+41*(1-(v-a)/(b-a))).toFixed(2)).join('');
   return '<svg class="mini" aria-hidden="true" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="sp'+k+'" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity="'+(k===2?0:.32)+'"/><stop offset="1" stop-color="'+color+'" stop-opacity="'+(k===2?.32:0)+'"/></linearGradient></defs><path d="'+d+'L100,'+zero+'H0Z" fill="url(#sp'+k+')"/><path d="'+d+'" stroke="'+color+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/></svg>'
@@ -68,7 +68,7 @@ function renderMetrics(){
   const list=[
     ['rise','累计收益率',sign((end-1000)/10)+'<small>%</small>','净利润 <b>'+sign(end-1000)+' U</b>','#44efcd',days.map(d=>Math.log(d[1]))],
     ['wallet','期末权益',fmt(end)+'<small> U</small>','初始本金 <b>1,000 U</b>','#78b8ff',days.map(d=>d[1])],
-    ['fall','最大回撤',sign(draw)+'<small>%</small>','分钟统计 · <b>'+t.lowDate.replaceAll('-','.')+'</b>','#ff758e',days.map(d=>d[4])],
+    ['fall','最大回撤',sign(draw)+'<small>%</small>','期末回撤 <b>'+sign(days.at(-1)[4])+'%</b>','#ff758e',days.map(d=>d[4])],
     ['target','交易胜率',fmt(win(t))+'<small>%</small>','盈利 <b>'+t.win+'</b> / 已平仓 <b>'+t.closed+'</b>','#b29aff',null]
   ];
   list.forEach(([ic,title,v,aux,color,series],k)=>{
@@ -79,10 +79,10 @@ function renderMetrics(){
   })
 }
 renderMetrics();
-$('#ranking').innerHTML=symbols.map(s=>'<a class="rank" href="#assets" data-symbol="'+s.symbol+'">'+ticker(s.symbol)+rail(s.net,symbols[0].net)+'<strong class="'+paint(s.net)+'">'+sign(s.net)+'</strong></a>').join('');
+$('#ranking').innerHTML=symbols.map(s=>'<a class="rank" href="#assets" data-symbol="'+s.symbol+'">'+ticker(s.symbol)+rail(s.net,Math.max(...symbols.map(s=>Math.abs(s.net))))+'<strong class="'+paint(s.net)+'">'+sign(s.net)+'</strong></a>').join('');
 bars();
 const chart=$('#chartCard'),plot=$('.plot'),graph=$('#graph'),big=$('#big');
-let mode='equity',count=173,log=false,coords=[],active=-1;
+let mode='equity',count=days.length,log=false,coords=[],active=-1;
 const colors={equity:['#3bf1d1','#4bcffb','#9485ff'],return:['#50f3ce','#42d9d3','#65b3ff'],drawdown:['#f9a479','#ff758e','#f064b1']};
 function drawChart(){
   const w=plot.clientWidth,h=plot.clientHeight;
@@ -177,7 +177,8 @@ big.onclose=()=>{$('.overview-grid').prepend(chart);sizeIcon('expand','放大图
 drawChart();
 
 // Calendar days use UTC, including the two partial months.
-let month=11,day=1,unit='percent';
+const latestDay=Number(days.at(-1)[0].slice(-2)),latestMonth=months.at(-1).month;
+let month=latestMonth,day=latestDay,unit='percent';
 const daysOf=m=>days.filter(d=>+d[0].slice(5,7)===m);
 const dayNumber=d=>Number(d[0].slice(-2));
 function selectDay(d){
@@ -212,7 +213,7 @@ function calendar(){
   one('#monthList','month',month);
   $('#monthDetail').innerHTML='<div><span>'+month+' 月净盈亏</span><strong>'+colored(m.net,' U')+'</strong></div><p>'+dayNumber(ds[0])+' 日至 '+dayNumber(ds.at(-1))+' 日 · '+ds.length+' 天'+(ds.length<length?' · 非完整月':'')+' · '+ds.filter(d=>d[2]>0).length+' 天盈利</p>';
 }
-function setMonth(n){month=Math.min(12,Math.max(6,n));day=1;calendar()}
+function setMonth(n){month=Math.min(12,Math.max(6,n));day=month===latestMonth?latestDay:1;calendar()}
 $('#monthList').innerHTML=months.map(m=>'<button data-month="'+m.month+'"><span>'+m.month+' 月</span>'+rail(m.ret,Math.max(...months.map(m=>Math.abs(m.ret))))+'<strong class="'+paint(m.ret)+'">'+sign(m.ret)+'%</strong></button>').join('');
 bars();
 $('#prev').onclick=()=>setMonth(month-1);$('#next').onclick=()=>setMonth(month+1);
@@ -246,7 +247,7 @@ function selectTicker(e){const name=e.target.closest('[data-symbol]')?.dataset.s
 $('#ranking').onclick=$('#assetRows').onclick=selectTicker;
 assets();
 
-let direction=true,tradeMonth=11;
+let direction=true,tradeMonth=latestMonth;
 function tradeDetail(){
   const m=months[tradeMonth-6];
   one('#histogram','month',tradeMonth);
@@ -279,7 +280,7 @@ tradeBars();
 $('#tradeStats').innerHTML=[
   ['总开仓 / 已平仓',t.opened+' / '+t.closed+' 笔'],['期末未平仓',t.opened-t.closed+' 笔'],
   ['已平仓盈利因子',fmt(t.profit_factor)],['平均盈亏比',fmt(t.payoff)],
-  ['持仓时长中位数',Math.floor(t.median_min/60)+' 小时 '+t.median_min%60+' 分'],
+  ['持仓时长中位数',Math.floor(t.median_min/60)+' 小时 '+Math.floor(t.median_min%60)+' 分'+(t.median_min%1?' 30 秒':'')],
   ['手续费 / 滑点',fmt(t.fees)+' / '+fmt(t.slippage)+' U'],['资金费净收入',colored(t.funding_received,' U')]
 ].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
 
@@ -305,7 +306,7 @@ function exportTable(file){
     symbols:['品种贡献',['品种','净贡献 U','手续费 U',...summaryCols],symbols.map(v=>[v.symbol,v.net,v.fee,...counts(v)])]
   }[file];
   const url=URL.createObjectURL(new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');link.download='北辰1.0_历史回测_'+name+'_20260625-20261214.csv';link.href=url;
+  const link=document.createElement('a');link.download='北辰1.0_历史回测_'+name+'_'+days[0][0].replaceAll('-','')+'-'+days.at(-1)[0].replaceAll('-','')+'.csv';link.href=url;
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
 $$('[data-file]').forEach(b=>b.onclick=()=>exportTable(b.dataset.file));
