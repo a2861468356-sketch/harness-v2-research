@@ -28,7 +28,20 @@ nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:
 .hero-copy{height:clamp(226px,16.9vw,300px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-bottom:3px}
 .eyebrow{font:600 11px/1.5 var(--num);letter-spacing:3.1px;color:#a6d9fc;gap:12px}
 .eyebrow b{height:2px;width:33px;background:linear-gradient(90deg,#4ef4dc,#9b8cff);border-radius:1px}
-.headline{gap:21px;margin:12px 0 18px}
+.headline{gap:21px;margin:10px 0 0}
+.tagline{
+  margin:clamp(7px,.75vw,13px) 0 clamp(12px,1.1vw,18px);
+  color:#e7f6ff;
+  font-size:clamp(18px,1.7vw,28px);
+  font-weight:550;
+  line-height:1.4;
+  letter-spacing:.16em;
+  text-shadow:0 0 20px #6ecbff48,0 1px 5px #050b18;
+}
+@media(max-width:660px){
+  .hero-copy .headline{margin:7px 0 0}
+  .tagline{font-size:clamp(17px,4.7vw,21px);letter-spacing:.11em;margin:8px 0 12px}
+}
 h1{font-size:clamp(56px,4.6vw,78px);line-height:1.13;font-weight:720;letter-spacing:.015em}
 h1 span{display:inline-block;font:600 1.06em/1.03 var(--num);letter-spacing:-.04em;background:linear-gradient(105deg,#7cfaea,#76caff 43%,#aa90fe 96%);color:transparent;background-clip:text;-webkit-background-clip:text}
 .badge{color:#a3dcff;border:1px solid #68bdff50;background:#3785ed1c;border-radius:30px;font-size:12px;line-height:1;letter-spacing:.03em;padding:7px 11px;gap:6px;backdrop-filter:blur(12px);margin-top:7px}
