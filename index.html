@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#080c17">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>北辰 1.0 · 策略回测 | BEICHEN</title>
-  <meta name="description" content="北辰 1.0 历史回测。交互查看 183 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
+  <title>北辰 3.1 · 策略回测 | BEICHEN</title>
+  <meta name="description" content="北辰 3.1 历史回测。交互查看 183 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
   <link rel="icon" href="./north.svg" type="image/svg+xml">
   <link rel="preload" href="./aurora.webp" as="image">
   <link rel="stylesheet" href="./beichen.css?v=7ef346777087">
-  <script defer src="./performance.js?v=353d02fbda48"></script>
-  <script defer src="./beichen.js?v=bc1458dfdcfa"></script>
+  <script defer src="./performance.js?v=754c1f920e51"></script>
+  <script defer src="./beichen.js?v=8ed656650fe8"></script>
 </head>
 <body>
   <header id="bar"><div class="wrap header-inner">
@@ -34,7 +34,7 @@
         <div class="sky" aria-hidden="true"><img src="./aurora.webp" alt="" fetchpriority="high"><div id="dust"></div></div>
         <div class="wrap hero-copy">
           <div class="eyebrow"><b></b>QUANTITATIVE STRATEGY</div>
-          <div class="headline"><h1>北辰 <span>1.0</span></h1><span class="badge"><i data-i="history"></i>历史回测</span></div>
+          <div class="headline"><h1>北辰 <span>3.1</span></h1><span class="badge"><i data-i="history"></i>历史回测</span></div>
           <p class="tagline">星移斗转，北辰不移</p>
           <div class="period"><span><i data-i="calendar"></i>2026.06.25 <em>—</em> 2026.12.24</span><span>183 天</span><span>7 个品种</span></div>
         </div>
@@ -106,21 +106,21 @@
         </div>
       </section>
       <div class="notice"><i data-i="info"></i><p>仅展示历史模拟结果，含模型训练期。回测收益不代表实盘表现或未来收益。</p><button data-dialog="notes">回测说明<i data-i="right"></i></button></div>
-      <footer><a href="#overview" class="brand"><img src="./north.svg" alt="" width="26" height="26">BEICHEN</a><span>北辰 1.0 &nbsp; / &nbsp; 2026</span><a href="#overview" class="back">返回顶部<i data-i="up"></i></a></footer>
+      <footer><a href="#overview" class="brand"><img src="./north.svg" alt="" width="26" height="26">BEICHEN</a><span>北辰 3.1 &nbsp; / &nbsp; 2026</span><a href="#overview" class="back">返回顶部<i data-i="up"></i></a></footer>
     </div>
   </main>
   <dialog id="notes" aria-labelledby="infoTitle">
     <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
     <div class="note">
-      <h3>北辰 1.0</h3><p>页面上的北极星象征方向。组合以同一套模型目标为参照，跟踪七个品种的仓位变化。</p>
+      <h3>北辰 3.1</h3><p>本页按北辰 3.1 规则回放全部历史。开仓与加仓前检查组合风险，减仓与平仓仍按退出规则执行。</p>
       <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 24 日，按 UTC 自然日统计。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
-      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 79,569.72 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 10 日盘中高点 86,597.31 U 到 2026 年 12 月 16 日盘中低点 26,297.53 U，跌幅 69.63%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
+      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 87,091.21 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 20 日盘中高点 93,601.43 U 到 2026 年 11 月 23 日盘中低点 34,553.61 U，跌幅 63.08%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
       <h3>交易与成本</h3><p>从空仓到持有计一次开仓，全部平仓才结束这个回合。回测计入手续费、模拟滑点及历史资金费。期末持仓按标记价估值，仅在最后一个模拟日预扣预计退出费用。更新至新的截止日时，上一期末的这笔预扣随之移除，仓位和权益连续计算。所有数据分别四舍五入。</p>
-      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，截至 12 月 14 日的其他日期也已用于研究。自 2026 年 12 月 15 日起沿用同一模型和初始本金接续模拟，未引入实盘账户收益。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
+      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，部分样本已用于策略研究。2026 年 12 月 16 日起有部分时段可用五档盘口，缺少合格报价时按原成交量限制和成本假设模拟。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
     </div>
   </dialog>
   <dialog id="download" aria-labelledby="downloadTitle"><div class="panel-top"><h2 id="downloadTitle">导出回测数据</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
-    <p>北辰 1.0 &nbsp; · &nbsp; 2026.06.25 — 2026.12.24 &nbsp; · &nbsp; CSV</p>
+    <p>北辰 3.1 &nbsp; · &nbsp; 2026.06.25 — 2026.12.24 &nbsp; · &nbsp; CSV</p>
     <button class="file" data-file="days"><i data-i="pulse"></i>每日权益与回撤 <small>183 天</small><i data-i="download"></i></button>
     <button class="file" data-file="months"><i data-i="calendar"></i>月度收益与交易 <small>7 个月</small><i data-i="download"></i></button>
     <button class="file" data-file="symbols"><i data-i="layers"></i>品种贡献与交易 <small>7 个品种</small><i data-i="download"></i></button>

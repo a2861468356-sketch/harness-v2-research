@@ -318,7 +318,7 @@ function exportTable(file){
     symbols:['品种贡献',['品种','净贡献 U','手续费 U',...summaryCols],symbols.map(v=>[v.symbol,v.net,v.fee,...counts(v)])]
   }[file];
   const url=URL.createObjectURL(new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');link.download='北辰1.0_历史回测_'+name+'_'+days[0][0].replaceAll('-','')+'-'+days.at(-1)[0].replaceAll('-','')+'.csv';link.href=url;
+  const link=document.createElement('a');link.download='北辰3.1_历史回测_'+name+'_'+days[0][0].replaceAll('-','')+'-'+days.at(-1)[0].replaceAll('-','')+'.csv';link.href=url;
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
 $$('[data-file]').forEach(b=>b.onclick=()=>exportTable(b.dataset.file));
