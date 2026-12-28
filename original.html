@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c17">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>北辰 3.0 · 原始采集回测 | BEICHEN</title>
+  <meta name="description" content="北辰 3.0 历史回测。交互查看 186 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
+  <link rel="icon" href="./north.svg" type="image/svg+xml">
+  <link rel="preload" href="./aurora.webp" as="image">
+  <link rel="stylesheet" href="./beichen.css?v=4f9648b5c9d7">
+  <script defer src="./original.js?v=c1d118a24249"></script>
+  <script defer src="./beichen.js?v=1a430fe59719"></script>
+</head>
+<body data-basis="原始采集">
+  <header id="bar"><div class="wrap header-inner">
+    <a class="brand" href="#overview" aria-label="北辰 BEICHEN 首页"><img src="./north.svg" alt="" width="39" height="39">BEICHEN</a>
+    <nav aria-label="主导航">
+      <a href="#overview" aria-current="location"><i data-i="home"></i>策略总览</a>
+      <a href="#calendar"><i data-i="calendar"></i>收益日历</a>
+      <a href="#assets"><i data-i="pie"></i>品种分析</a>
+      <a href="#trades"><i data-i="bars"></i>交易统计</a>
+    </nav>
+    <div class="tools">
+      <button class="help" data-dialog="notes" aria-label="回测说明"><i data-i="book"></i><span>回测说明</span></button>
+      <button class="download" data-dialog="download" aria-label="导出数据"><i data-i="download"></i><span>导出数据</span></button>
+    </div>
+  </div></header>
+  <main>
+    <section id="overview" aria-label="策略总览">
+      <div class="hero">
+        <div class="sky" aria-hidden="true"><img src="./aurora.webp" alt="" fetchpriority="high"><div id="dust"></div></div>
+        <div class="wrap hero-copy">
+          <div class="eyebrow"><b></b>QUANTITATIVE STRATEGY</div>
+          <div class="headline"><h1>北辰 <span>3.0</span></h1><span class="badge"><i data-i="history"></i>历史回测</span></div>
+          <p class="tagline">星移斗转，北辰不移</p>
+          <div class="period"><span><i data-i="calendar"></i>2026.06.25 <em>—</em> 2026.12.27</span><span>186 天</span><span>7 个品种</span></div>
+        </div>
+      </div>
+      <div class="wrap top">
+        <div class="basis" role="group" aria-label="历史盘口对照">
+          <div class="basis-links">
+            <a href="./index.html?v=87a5d215f8a4" >补充历史五档</a>
+            <a href="./original.html?v=c1d118a24249" aria-current="page">原始采集</a>
+          </div>
+          <div class="basis-meta">
+            <span>12 月 16 日 起有五档</span>
+            <span>补充版期末 <strong>70,162.11 U</strong></span>
+            <button type="button" class="basis-link" data-dialog="notes">口径说明</button>
+          </div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="grid overview-grid">
+          <article class="card chart" id="chartCard" aria-label="组合历史走势图">
+            <div class="panel-top">
+              <div class="plot-title"><h2><i data-i="pulse"></i><span id="chartTitle">权益曲线</span></h2>
+                <div class="modes" id="modes" role="group" aria-label="图表指标"><button data-mode="equity" aria-pressed="true">权益</button><button data-mode="return" aria-pressed="false">收益率</button><button data-mode="drawdown" aria-pressed="false">回撤</button></div>
+              </div>
+              <div class="chart-tools">
+                <div class="periods" id="ranges" role="group" aria-label="显示范围"><button data-count="30">30天</button><button data-count="90">90天</button><button data-count="186" aria-pressed="true">全部</button></div>
+                <button class="icon expand" id="expand" aria-label="放大图表" title="放大图表"><i data-i="expand"></i></button>
+              </div>
+            </div>
+            <div class="chart-caption"><span><b class="legend"></b><span id="legend">日末权益 (U)</span></span><button id="scale" aria-pressed="false">对数坐标</button></div>
+            <div class="plot" tabindex="0" role="group" aria-label="图表，使用左右方向键逐日查看数据">
+              <svg id="graph" aria-hidden="true"></svg>
+              <div id="guide" hidden><div id="dot"></div></div>
+              <div id="tip" hidden aria-live="polite"></div>
+            </div>
+          </article>
+          <article class="card perf">
+            <div class="panel-top"><h2><i data-i="layers"></i>品种贡献</h2><a href="#assets">查看详情<i data-i="right"></i></a></div>
+            <div class="list-key"><span>交易品种</span><span>净贡献 (U)</span></div>
+            <div id="ranking"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="calendar" class="section">
+        <div class="section-title"><h2><i data-i="calendar"></i>收益日历</h2><span>模拟截至 2026.12.27</span></div>
+        <div class="grid">
+          <article class="card cal">
+            <div class="panel-top"><div class="month-nav"><button id="prev" class="icon" aria-label="上一个月"><i data-i="left"></i></button><h3 id="monthName"></h3><button id="next" class="icon" aria-label="下一个月"><i data-i="right"></i></button></div>
+              <div class="modes" id="dayMode" role="group" aria-label="日历指标"><button data-unit="percent" aria-pressed="true">收益率</button><button data-unit="pnl">盈亏 (U)</button></div>
+            </div>
+            <div class="week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div id="days"></div><div class="day-detail" id="dayDetail" aria-live="polite"></div>
+          </article>
+          <article class="card months">
+            <div class="panel-top"><h3>月度收益率</h3><span class="helper">选择月份查看日历</span></div>
+            <div id="monthList"></div>
+            <div class="month-detail" id="monthDetail"></div>
+          </article>
+        </div>
+      </section>
+      <section id="assets" class="section">
+        <div class="section-title"><h2><i data-i="pie"></i>品种分析</h2><span>全期 · 7 个品种</span></div>
+        <div class="card asset-card">
+          <div class="asset-detail" id="assetDetail" aria-live="polite"></div>
+          <div class="scroller"><table aria-label="各品种回测统计，选择列标题可排序">
+            <thead id="sortHead"></thead><tbody id="assetRows"></tbody>
+          </table></div>
+          <p class="footnote">净贡献计入费用、资金费及期末未平仓估值。胜率仅统计已平仓回合。</p>
+        </div>
+      </section>
+      <section id="trades" class="section">
+        <div class="section-title"><h2><i data-i="bars"></i>交易统计</h2><span>按开仓月份归组</span></div>
+        <div class="grid">
+          <article class="card trade">
+            <div class="panel-top"><h3>开仓分布</h3><div class="modes" id="distMode"><button data-dist="direction" aria-pressed="true">多空</button><button data-dist="result">胜负</button></div></div>
+            <div class="bar-title" id="distTitle"></div><div id="histogram"></div><div id="countDetail" aria-live="polite"></div>
+          </article>
+          <article class="card trade-summary"><h3>交易概况</h3><dl id="tradeStats"></dl></article>
+        </div>
+      </section>
+      <div class="notice"><i data-i="info"></i><p>仅展示历史模拟结果，含模型训练期。回测收益不代表实盘表现或未来收益。</p><button data-dialog="notes">回测说明<i data-i="right"></i></button></div>
+      <footer><a href="#overview" class="brand"><img src="./north.svg" alt="" width="26" height="26">BEICHEN</a><span>北辰 3.0 &nbsp; / &nbsp; 2026</span><a href="#overview" class="back">返回顶部<i data-i="up"></i></a></footer>
+    </div>
+  </main>
+  <dialog id="notes" aria-labelledby="infoTitle">
+    <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
+    <div class="note">
+      <h3>原始采集 · 北辰 3.0</h3><p>本页按北辰 3.0 规则回放全部历史。沿用原版模型信号，开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
+      <h3>两组历史盘口</h3><p>两组共用原版三层 1% 信号，只有模拟成交使用的盘口不同。“补充历史五档”从 2026 年 11 月 1 日起加入已取得的历史五档，覆盖至 12 月 28 日凌晨的部分时段。“原始采集”从 12 月 16 日开始有本地记录。之后两组都使用持续采集的合格报价。两条账户从同一天独立复利，仓位和收益可以不同。</p>
+      <p>补充资料和原始记录重叠时，补充版只取一份有效报价。12 月 20 日部分时段缺少补充资料，优先使用原始记录。按对手五档可用量逐档估价，报价须在 5 秒内。没有合格五档时回退到原 1% 量限。历史盘口是当时的可见报价，不能保证实际成交。</p>
+      <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 27 日，按固定日界统计（都柏林冬令时 00:00，夏令时 01:00）。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
+      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 87,091.21 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 20 日盘中高点 93,601.43 U 到 2026 年 11 月 23 日盘中低点 34,553.61 U，跌幅 63.08%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
+      <h3>交易与成本</h3><p>从空仓到持有计一次开仓，全部平仓才结束这个回合。回测计入手续费、模拟滑点及历史资金费。期末持仓按标记价估值，仅在最后一个模拟日预扣预计退出费用。更新至新的截止日时，上一期末的这笔预扣随之移除，仓位和权益连续计算。所有数据分别四舍五入。</p>
+      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，部分样本已用于策略研究。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
+    </div>
+  </dialog>
+  <dialog id="download" aria-labelledby="downloadTitle"><div class="panel-top"><h2 id="downloadTitle">导出回测数据</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
+    <p>北辰 3.0 &nbsp; · &nbsp; 原始采集 &nbsp; · &nbsp; 2026.06.25 — 2026.12.27 &nbsp; · &nbsp; CSV</p>
+    <button class="file" data-file="days"><i data-i="pulse"></i>每日权益与回撤 <small>186 天</small><i data-i="download"></i></button>
+    <button class="file" data-file="months"><i data-i="calendar"></i>月度收益与交易 <small>7 个月</small><i data-i="download"></i></button>
+    <button class="file" data-file="symbols"><i data-i="layers"></i>品种贡献与交易 <small>7 个品种</small><i data-i="download"></i></button>
+  </dialog>
+  <dialog id="big" aria-label="放大图表"></dialog>
+  <noscript>请启用 JavaScript 查看完整回测图表。</noscript>
+</body></html>

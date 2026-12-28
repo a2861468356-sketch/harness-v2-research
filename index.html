@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#080c17">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>北辰 3.0 · 策略回测 | BEICHEN</title>
+  <title>北辰 3.0 · 补充历史五档回测 | BEICHEN</title>
   <meta name="description" content="北辰 3.0 历史回测。交互查看 186 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
   <link rel="icon" href="./north.svg" type="image/svg+xml">
   <link rel="preload" href="./aurora.webp" as="image">
-  <link rel="stylesheet" href="./beichen.css?v=7ef346777087">
-  <script defer src="./performance.js?v=c1d118a24249"></script>
-  <script defer src="./beichen.js?v=314bac650985"></script>
+  <link rel="stylesheet" href="./beichen.css?v=4f9648b5c9d7">
+  <script defer src="./performance.js?v=87a5d215f8a4"></script>
+  <script defer src="./beichen.js?v=1a430fe59719"></script>
 </head>
-<body>
+<body data-basis="补充历史五档">
   <header id="bar"><div class="wrap header-inner">
     <a class="brand" href="#overview" aria-label="北辰 BEICHEN 首页"><img src="./north.svg" alt="" width="39" height="39">BEICHEN</a>
     <nav aria-label="主导航">
@@ -40,6 +40,17 @@
         </div>
       </div>
       <div class="wrap top">
+        <div class="basis" role="group" aria-label="历史盘口对照">
+          <div class="basis-links">
+            <a href="./index.html?v=87a5d215f8a4" aria-current="page">补充历史五档</a>
+            <a href="./original.html?v=c1d118a24249" >原始采集</a>
+          </div>
+          <div class="basis-meta">
+            <span>11 月 1 日 起有五档</span>
+            <span>原始采集期末 <strong>57,420.59 U</strong></span>
+            <button type="button" class="basis-link" data-dialog="notes">口径说明</button>
+          </div>
+        </div>
         <div class="metrics" id="metrics"></div>
         <div class="grid overview-grid">
           <article class="card chart" id="chartCard" aria-label="组合历史走势图">
@@ -69,7 +80,7 @@
     </section>
     <div class="wrap">
       <section id="calendar" class="section">
-        <div class="section-title"><h2><i data-i="calendar"></i>收益日历</h2><span>模拟截至 2026.12.27 UTC</span></div>
+        <div class="section-title"><h2><i data-i="calendar"></i>收益日历</h2><span>模拟截至 2026.12.27</span></div>
         <div class="grid">
           <article class="card cal">
             <div class="panel-top"><div class="month-nav"><button id="prev" class="icon" aria-label="上一个月"><i data-i="left"></i></button><h3 id="monthName"></h3><button id="next" class="icon" aria-label="下一个月"><i data-i="right"></i></button></div>
@@ -112,15 +123,17 @@
   <dialog id="notes" aria-labelledby="infoTitle">
     <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
     <div class="note">
-      <h3>北辰 3.0</h3><p>本页按北辰 3.0 规则回放全部历史。沿用原版模型信号，开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
-      <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 27 日，按 UTC 自然日统计。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
-      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 87,091.21 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 20 日盘中高点 93,601.43 U 到 2026 年 11 月 23 日盘中低点 34,553.61 U，跌幅 63.08%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
+      <h3>补充历史五档 · 北辰 3.0</h3><p>本页按北辰 3.0 规则回放全部历史。沿用原版模型信号，开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
+      <h3>两组历史盘口</h3><p>两组共用原版三层 1% 信号，只有模拟成交使用的盘口不同。“补充历史五档”从 2026 年 11 月 1 日起加入已取得的历史五档，覆盖至 12 月 28 日凌晨的部分时段。“原始采集”从 12 月 16 日开始有本地记录。之后两组都使用持续采集的合格报价。两条账户从同一天独立复利，仓位和收益可以不同。</p>
+      <p>补充资料和原始记录重叠时，补充版只取一份有效报价。12 月 20 日部分时段缺少补充资料，优先使用原始记录。按对手五档可用量逐档估价，报价须在 5 秒内。没有合格五档时回退到原 1% 量限。历史盘口是当时的可见报价，不能保证实际成交。</p>
+      <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 27 日，按固定日界统计（都柏林冬令时 00:00，夏令时 01:00）。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
+      <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 98,521.31 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 21 日盘中高点 108,060.19 U 到 2026 年 11 月 23 日盘中低点 41,034.45 U，跌幅 62.03%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
       <h3>交易与成本</h3><p>从空仓到持有计一次开仓，全部平仓才结束这个回合。回测计入手续费、模拟滑点及历史资金费。期末持仓按标记价估值，仅在最后一个模拟日预扣预计退出费用。更新至新的截止日时，上一期末的这笔预扣随之移除，仓位和权益连续计算。所有数据分别四舍五入。</p>
-      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，部分样本已用于策略研究。2026 年 12 月 16 日起有部分时段可用五档盘口，缺少合格报价时按原成交量限制和成本假设模拟。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
+      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，部分样本已用于策略研究。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
     </div>
   </dialog>
   <dialog id="download" aria-labelledby="downloadTitle"><div class="panel-top"><h2 id="downloadTitle">导出回测数据</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
-    <p>北辰 3.0 &nbsp; · &nbsp; 2026.06.25 — 2026.12.27 &nbsp; · &nbsp; CSV</p>
+    <p>北辰 3.0 &nbsp; · &nbsp; 补充历史五档 &nbsp; · &nbsp; 2026.06.25 — 2026.12.27 &nbsp; · &nbsp; CSV</p>
     <button class="file" data-file="days"><i data-i="pulse"></i>每日权益与回撤 <small>186 天</small><i data-i="download"></i></button>
     <button class="file" data-file="months"><i data-i="calendar"></i>月度收益与交易 <small>7 个月</small><i data-i="download"></i></button>
     <button class="file" data-file="symbols"><i data-i="layers"></i>品种贡献与交易 <small>7 个品种</small><i data-i="download"></i></button>

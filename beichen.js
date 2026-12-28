@@ -142,7 +142,7 @@ function inspect(j){
   if(!coords.length)return;
   active=Math.max(0,Math.min(coords.length-1,j));
   const [x,y,[date,balance,amount,ret,dd,maxdd]]=coords[active];
-  tip.innerHTML='<b>'+date+' · UTC</b><p>日末权益 <b>'+fmt(balance)+' U</b></p><p>累计收益 '+colored((balance-1000)/10,'%')+'</p><p>当日收益 '+colored(ret,'%')+'</p><p>日末回撤 '+colored(dd,'%')+'</p><p>至今最大回撤 '+colored(maxdd,'%')+'</p>';
+  tip.innerHTML='<b>'+date+'</b><p>日末权益 <b>'+fmt(balance)+' U</b></p><p>累计收益 '+colored((balance-1000)/10,'%')+'</p><p>当日收益 '+colored(ret,'%')+'</p><p>日末回撤 '+colored(dd,'%')+'</p><p>至今最大回撤 '+colored(maxdd,'%')+'</p>';
   guide.hidden=tip.hidden=false;
   guide.style.left=x+'px';$('#dot').style.top=y-12+'px';
   tip.style.left=Math.max(0,Math.min(plot.clientWidth-tip.offsetWidth,x+tip.offsetWidth+15>plot.clientWidth?x-tip.offsetWidth-12:x+12))+'px';
@@ -313,12 +313,12 @@ function exportTable(file){
   const summaryCols=['开仓','多单','空单','已平仓','盈利笔数','亏损笔数','成交条数'];
   const counts=v=>[v.opened,v.longs,v.shorts,v.closed,v.win,v.loss,v.fills];
   const [name,header,rows]={
-    days:['每日权益',['日期 UTC','日末权益 U','单日盈亏 U','单日收益率 %','日末回撤 %','截至当日分钟最大回撤 %'],days],
-    months:['月度收益',['月份 UTC','净盈亏 U','收益率 %',...summaryCols.map(s=>'按开仓月统计 '+s)],months.map(v=>[v.ym,v.net,v.ret,...counts(v)])],
+    days:['每日权益',['模拟日期','日末权益 U','单日盈亏 U','单日收益率 %','日末回撤 %','截至当日分钟最大回撤 %'],days],
+    months:['月度收益',['模拟月份','净盈亏 U','收益率 %',...summaryCols.map(s=>'按开仓月统计 '+s)],months.map(v=>[v.ym,v.net,v.ret,...counts(v)])],
     symbols:['品种贡献',['品种','净贡献 U','手续费 U',...summaryCols],symbols.map(v=>[v.symbol,v.net,v.fee,...counts(v)])]
   }[file];
   const url=URL.createObjectURL(new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');link.download='北辰3.0_历史回测_'+name+'_'+days[0][0].replaceAll('-','')+'-'+days.at(-1)[0].replaceAll('-','')+'.csv';link.href=url;
+  const link=document.createElement('a');link.download='北辰3.0_'+document.body.dataset.basis+'_'+name+'_'+days[0][0].replaceAll('-','')+'-'+days.at(-1)[0].replaceAll('-','')+'.csv';link.href=url;
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
 $$('[data-file]').forEach(b=>b.onclick=()=>exportTable(b.dataset.file));
