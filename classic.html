@@ -10,7 +10,7 @@
   <meta name="description" content="北辰 3.0 历史回测。交互查看 190 天模拟权益、回撤、收益日历、七个品种的收益贡献和交易统计。">
   <link rel="icon" href="./north.svg" type="image/svg+xml">
   <link rel="preload" href="./aurora.webp" as="image">
-  <link rel="stylesheet" href="./beichen.css?v=600ebdeb7c30">
+  <link rel="stylesheet" href="./beichen.css?v=6942facafc5e">
   <script defer src="./classic.js?v=3acf4a5e5956"></script>
   <script defer src="./beichen.js?v=2ec65a2d0d98"></script>
 </head>
@@ -42,7 +42,8 @@
       <div class="wrap top">
         <div class="edition" role="group" aria-label="北辰版本">
           <div class="basis-links">
-            <a href="./index.html?v=6d1bc994f691" >北辰 3.5</a>
+            <a href="./v37.html?v=5df232aa2c9c" >北辰 3.7</a>
+            <a href="./index.html?v=6d1bc994f691" >北辰 3.6</a>
             <a href="./classic.html?v=3acf4a5e5956" aria-current="page">北辰 3.0</a>
           </div>
           <span>原版对照 · 1,000 U 独立模拟</span>
@@ -130,13 +131,13 @@
   <dialog id="notes" aria-labelledby="infoTitle">
     <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
     <div class="note">
-      <h3>补充历史五档 · 北辰 3.0</h3><p>北辰 3.0 从 6 月 25 日起连续使用单一原版模型。此处保留原始历史作为对照，两版的账户独立复利。开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
+      <h3>补充历史五档 · 北辰 3.0</h3><p>北辰 3.0 从 6 月 25 日起连续使用单一原版模型。三版分别按模拟权益复利。开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
       <h3>两组历史盘口</h3><p>同一版本的两组共用三层 1% 参考信号，只有模拟成交使用的盘口不同。“补充历史五档”从 2026 年 11 月 1 日起加入已取得的历史五档，覆盖至 12 月 28 日凌晨的部分时段。“原始采集”从 12 月 16 日开始有本地记录。之后两组都使用持续采集的合格报价。两条账户从同一天独立复利，仓位和收益可以不同。</p>
       <p>补充资料和原始记录重叠时，补充版只取一份有效报价。12 月 20 日部分时段缺少补充资料，优先使用原始记录。按对手五档可用量逐档估价，报价须在 5 秒内。没有合格五档时回退到原 1% 量限。历史盘口是当时的可见报价，不能保证实际成交。</p>
       <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2026 年 12 月 31 日，按固定日界统计（都柏林冬令时 00:00，夏令时 01:00）。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
       <h3>收益与回撤</h3><p>权益曲线按日末取值，日末最高权益为 98,521.31 U。回撤以当时权益相对历史高点的跌幅计算，最大回撤基于分钟权益，从 2026 年 11 月 21 日盘中高点 108,060.19 U 到 2026 年 11 月 23 日盘中低点 41,034.45 U，跌幅 62.03%。逐日收益率与月收益率分别基于前一日末、前一月末的权益，首期以初始本金为准。</p>
       <h3>交易与成本</h3><p>从空仓到持有计一次开仓，全部平仓才结束这个回合。回测计入手续费、模拟滑点及历史资金费。期末持仓按标记价估值，仅在最后一个模拟日预扣预计退出费用。更新至新的截止日时，上一期末的这笔预扣随之移除，仓位和权益连续计算。所有数据分别四舍五入。</p>
-      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，部分样本已用于策略研究。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
+      <h3>样本局限</h3><p>2026 年 7 月 15 日至 8 月 31 日为模型训练期，9 月和 10 月参与选型，11 月和 12 月也已用于研究。全期数据均为历史模拟。收益高度集中于个别品种，实际成交存在差异。历史回测不构成收益承诺。</p>
     </div>
   </dialog>
   <dialog id="download" aria-labelledby="downloadTitle"><div class="panel-top"><h2 id="downloadTitle">导出回测数据</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
