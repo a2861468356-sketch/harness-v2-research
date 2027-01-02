@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./beichen.css?v=6942facafc5e">
   <script defer src="./v37-original.js?v=64dd284e895d"></script>
   <script defer src="./beichen.js?v=2ec65a2d0d98"></script>
+  <link rel="stylesheet" href="./lead37.css?v=c6f96c38d99a">
 </head>
 <body data-edition="3.7" data-basis="原始采集">
   <header id="bar"><div class="wrap header-inner">
@@ -60,6 +61,13 @@
           </div>
         </div>
         <div class="metrics" id="metrics"></div>
+        <section class="lead37" aria-labelledby="leader-title">
+          <div class="heading"><h2 id="leader-title"><i data-i="layers"></i>主模型资金</h2>
+            <p class="asof">2027.01.01 · 日末模拟权益</p></div>
+          <dl><dt>6 月 25 日启动</dt><dd><strong>6,301.54 <small>U</small></strong><span class="delta">较前日 <b class="above">+22.22 U</b></span></dd></dl>
+          <dl><dt>8 月 26 日启动</dt><dd><strong>4,861.18 <small>U</small></strong><span class="delta">较前日 <b class="below">-21.74 U</b></span></dd></dl>
+          <p class="sub">两位主模型各以 1,000 U 独立起算，信号各占 50%。两套盘口共用这两个模型，组合权益单独计算。</p>
+        </section>
         <div class="grid overview-grid">
           <article class="card chart" id="chartCard" aria-label="组合历史走势图">
             <div class="panel-top">
@@ -132,6 +140,7 @@
     <div class="panel-top"><h2 id="infoTitle">回测说明</h2><button class="icon" data-close aria-label="关闭"><i data-i="x"></i></button></div>
     <div class="note">
       <h3>原始采集 · 北辰 3.7</h3><p>模拟账户从 6 月 25 日起沿用 3.6 的历史，9 月 1 日保留原仓位和成本，第二主模型换为 8 月 26 日启动的模型。首位仍是 6 月 25 日，两者各占一半。20 位辅助只提醒重新计算仓位。换人日期为历史模拟假设。搭档经事后筛选，结果不代表实盘收益。开仓与加仓前按 20% 风险预算检查组合，减仓与平仓按原规则执行。20% 并非回撤上限。</p>
+      <h3>主模型资金</h3><p>6 月 25 日和 8 月 26 日启动的两位主模型各自使用两倍参考，按日末标记价计入未平仓盈亏，不预扣假设平仓成本。较前日变化按两天显示的权益相减。组合模拟按自身权益五倍复利，使用所选盘口计算成交。主模型资金不与组合权益相加，页面不显示实盘账户余额。</p>
       <h3>两组历史盘口</h3><p>同一版本的两组共用三层 1% 参考信号，只有模拟成交使用的盘口不同。“补充历史五档”从 2026 年 11 月 1 日起加入已取得的历史五档，覆盖至 12 月 28 日凌晨的部分时段。“原始采集”从 12 月 16 日开始有本地记录。之后两组都使用持续采集的合格报价。两条账户从同一天独立复利，仓位和收益可以不同。</p>
       <p>补充资料和原始记录重叠时，补充版只取一份有效报价。12 月 20 日部分时段缺少补充资料，优先使用原始记录。按对手五档可用量逐档估价，报价须在 5 秒内。没有合格五档时回退到原 1% 量限。历史盘口是当时的可见报价，不能保证实际成交。</p>
       <h3>模拟范围</h3><p>2026 年 6 月 25 日至 2027 年 1 月 1 日，按固定日界统计（都柏林冬令时 00:00，夏令时 01:00）。每日更新至前一个完整日，数据校验未通过时保留上次结果。七个品种共用 1,000 USDT 模拟本金，从空仓开始，按权益复利，期间无资金进出。页面以 U 代表 USDT。</p>
